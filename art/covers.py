@@ -118,13 +118,13 @@ def cover(w, h, spr, layout):
         tx, ty = round(W * .70 - t.width / 2), round(H * .985 - t.height)
         ti = title(round(H * .23), lines=2); px, py = round(W * .31 - ti.width / 2), round(H * .5 - ti.height / 2)
     elif layout == "portrait":
-        ti = fit(title(round(W * .2), lines=2), W * .9, H * .3); px, py = round(W / 2 - ti.width / 2), round(H * .03)
+        ti = fit(title(round(W * .2), lines=2), W * .9, H * .3); px, py = round(W / 2 - ti.width / 2), round(H * .1)   # below the top-left label zone
         t = shadowed(fit(tower(spr, round(W * .62)), W * .9, H * .985 - (py + ti.height * .92)), W * .02, (0, round(W * .015)))
         tx, ty = round(W / 2 - t.width / 2), round(H * .985 - t.height)
-    else:
-        ti = fit(title(round(W * .15), lines=1), W * .9, H * .2); px, py = round(W / 2 - ti.width / 2), round(H * .035)
-        t = shadowed(fit(tower(spr, round(W * .44)), W * .9, H * .99 - (py + ti.height * .95)), W * .02, (0, round(W * .015)))
-        tx, ty = round(W / 2 - t.width / 2), round(H * .99 - t.height)
+    else:                                                         # square: title left (clear of the top-left label zone), tower right
+        t = shadowed(fit(tower(spr, round(W * .34)), W * .46, H * .95), W * .02, (0, round(W * .015)))
+        tx, ty = round(W * .73 - t.width / 2), round(H * .985 - t.height)
+        ti = fit(title(round(W * .2), lines=2), W * .5, H * .5); px, py = round(W * .27 - ti.width / 2), round(H * .55 - ti.height / 2)
     img.alpha_composite(t, (tx, ty))
     img.alpha_composite(ti, (px, py))
     return img.convert("RGB").resize((w, h), Image.LANCZOS)
